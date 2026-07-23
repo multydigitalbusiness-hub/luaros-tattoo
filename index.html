@@ -1,763 +1,762 @@
 <!doctype html>
 <html lang="pt-BR">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Luaros Tattoo - Estúdio de Tatuagem e Body Piercing em Planaltina</title>
-    
-    <!-- SEO & Social Sharing (Technical Optimization) -->
-    <meta name="description" content="Procurando o melhor estúdio de tatuagem em Planaltina? Na Luaros Tattoo você conta com traço fino, realismo, pontilhismo, cobertura e body piercing com total biossegurança." />
-    <meta property="og:title" content="Luaros Tattoo - Tatuagem & Body Piercing" />
-    <meta property="og:description" content="Transforme suas ideias em arte na pele no Vale do Amanhecer, Planaltina. Biossegurança e qualidade premium." />
-    <meta property="og:image" content="profile.png" />
-    <meta property="og:type" content="website" />
-    <meta name="twitter:card" content="summary_large_image" />
 
-    <!-- Google Fonts: Montserrat -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap"
-      rel="stylesheet"
-    />
-    <!-- FontAwesome -->
-    <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
-    />
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Luaros Tattoo - Estúdio de Tatuagem e Body Piercing em Planaltina</title>
 
-    <style>
-      :root {
-        --primary: #c5a880; /* Dourado champanhe suave */
-        --accent: #d4af37; /* Dourado metálico */
-        --accent-glow: rgba(212, 175, 55, 0.4);
-        --dark-bg: #0b0c10; /* Preto fosco profundo */
-        --glass-bg: rgba(20, 20, 20, 0.75);
-        --glass-border: rgba(197, 168, 128, 0.2);
-        --glass-highlight: rgba(255, 255, 255, 0.05);
-        --text-main: #f5f5f7;
-        --text-muted: #a0a5b5;
+  <!-- SEO & Social Sharing (Technical Optimization) -->
+  <meta name="description"
+    content="Procurando o melhor estúdio de tatuagem em Planaltina? Na Luaros Tattoo você conta com traço fino, realismo, pontilhismo, cobertura e body piercing com total biossegurança." />
+  <meta property="og:title" content="Luaros Tattoo - Tatuagem & Body Piercing" />
+  <meta property="og:description"
+    content="Transforme suas ideias em arte na pele no Vale do Amanhecer, Planaltina. Biossegurança e qualidade premium." />
+  <meta property="og:image" content="logoLuaros.webp" />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <!-- Google Fonts: Montserrat -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet" />
+  <!-- FontAwesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+
+  <style>
+    :root {
+      --primary: #c5a880;
+      /* Dourado champanhe suave */
+      --accent: #d4af37;
+      /* Dourado metálico */
+      --accent-glow: rgba(212, 175, 55, 0.4);
+      --dark-bg: #0b0c10;
+      /* Preto fosco profundo */
+      --glass-bg: rgba(20, 20, 20, 0.75);
+      --glass-border: rgba(197, 168, 128, 0.2);
+      --glass-highlight: rgba(255, 255, 255, 0.05);
+      --text-main: #f5f5f7;
+      --text-muted: #a0a5b5;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Montserrat", sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background-color: var(--dark-bg);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+      overflow-x: hidden;
+      padding: 2rem 1rem;
+    }
+
+    /* Background Image with Overlay */
+    .bg-container {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+      background-image: url("background.png");
+      background-size: cover;
+      background-position: center;
+    }
+
+    .bg-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg,
+          rgba(15, 17, 21, 0.85) 0%,
+          rgba(10, 132, 255, 0.2) 100%);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+
+    /* Glassmorphism Container */
+    .glass-card {
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      border-radius: 24px;
+      padding: 2.5rem 1.5rem;
+      width: 100%;
+      max-width: 420px;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      box-shadow:
+        0 30px 60px rgba(0, 0, 0, 0.4),
+        inset 0 1px 0 var(--glass-highlight);
+      animation: fadeIn 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      opacity: 0;
+      transform: translateY(20px);
+      position: relative;
+      overflow: hidden;
+      transform-style: preserve-3d;
+      perspective: 1000px;
+    }
+
+    /* Subtle neon glow behind the card */
+    .glass-card::before {
+      content: "";
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle,
+          rgba(10, 132, 255, 0.1) 0%,
+          transparent 60%);
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    @keyframes fadeIn {
+      to {
+        opacity: 1;
+        transform: translateY(0);
       }
+    }
 
-      * {
-        margin: 0;
-        padding: 0;
-        box-sizing: border-box;
-        font-family: "Montserrat", sans-serif;
-        -webkit-tap-highlight-color: transparent;
-      }
+    /* Details & Accordion Styles */
+    details {
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid var(--glass-border);
+      border-radius: 12px;
+      margin-bottom: 0.8rem;
+      padding: 0.8rem 1rem;
+      transition: all 0.3s ease;
+      text-align: left;
+    }
 
-      body {
-        background-color: var(--dark-bg);
-        color: var(--text-main);
-        min-height: 100vh;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        position: relative;
-        overflow-x: hidden;
+    details[open] {
+      background: rgba(255, 255, 255, 0.05);
+      border-color: var(--primary);
+    }
+
+    summary {
+      font-weight: 600;
+      cursor: pointer;
+      outline: none;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: var(--primary);
+      font-size: 0.9rem;
+    }
+
+    summary::-webkit-details-marker {
+      display: none;
+    }
+
+    summary::after {
+      content: "\f078";
+      font-family: "Font Awesome 6 Free";
+      font-weight: 900;
+      font-size: 0.8rem;
+      transition: transform 0.3s ease;
+    }
+
+    details[open] summary::after {
+      transform: rotate(180deg);
+    }
+
+    .details-content {
+      margin-top: 0.8rem;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    .details-content ul {
+      list-style-type: none;
+      padding-left: 0;
+    }
+
+    .details-content li {
+      margin-bottom: 0.4rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .details-content li i {
+      color: var(--accent);
+      font-size: 0.8rem;
+    }
+
+    /* Profile Section */
+    .profile {
+      text-align: center;
+      margin-bottom: 2rem;
+      transform: translateZ(30px);
+    }
+
+    .profile-img-container {
+      position: relative;
+      width: 100%;
+      max-width: 420px;
+      margin: 0 auto 1.2rem;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .profile-img {
+      width: 100%;
+      height: auto;
+      max-height: 210px;
+      object-fit: contain;
+      display: block;
+    }
+
+
+    .profile h1 {
+      font-size: 1.8rem;
+      font-weight: 700;
+      margin-bottom: 0.3rem;
+      letter-spacing: -0.5px;
+      line-height: 1.1;
+      color: #fff;
+    }
+
+    .profile h1 span {
+      font-size: 1.1rem;
+      font-weight: 400;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .profile h2 {
+      font-size: 0.95rem;
+      color: var(--accent);
+      font-weight: 600;
+      margin-bottom: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .profile p {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+      font-weight: 400;
+    }
+
+    /* Action Buttons Grid */
+    .action-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+      transform: translateZ(20px);
+    }
+
+    .action-btn {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--glass-border);
+      border-radius: 16px;
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      color: var(--text-main);
+      transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .action-btn::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(rgba(255, 255, 255, 0.1), transparent);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .action-btn:hover {
+      transform: translateY(-5px) scale(1.02);
+      background: rgba(255, 255, 255, 0.08);
+      border-color: rgba(255, 255, 255, 0.2);
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+    }
+
+    .action-btn:hover::after {
+      opacity: 1;
+    }
+
+    .action-btn i {
+      font-size: 1.5rem;
+      margin-bottom: 0.5rem;
+    }
+
+    /* Specific Icon Colors */
+    .btn-whatsapp i {
+      color: #25d366;
+    }
+
+    .btn-location i {
+      color: #ea4335;
+    }
+
+    .btn-instagram i {
+      color: #e1306c;
+    }
+
+    .btn-contact i {
+      color: var(--accent);
+    }
+
+    .action-btn span {
+      font-size: 0.85rem;
+      font-weight: 500;
+    }
+
+    /* Main CTA Button */
+    .cta-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      padding: 1.2rem;
+      background: linear-gradient(135deg, var(--primary) 0%, #005bb5 100%);
+      color: #fff;
+      text-decoration: none;
+      border-radius: 16px;
+      font-weight: 700;
+      font-size: 1.05rem;
+      letter-spacing: 0.5px;
+      margin-bottom: 2rem;
+      transition: all 0.3s ease;
+      box-shadow: 0 8px 25px rgba(10, 132, 255, 0.4);
+      border: none;
+      position: relative;
+      overflow: hidden;
+      transform: translateZ(25px);
+    }
+
+    .cta-btn i {
+      margin-right: 10px;
+      font-size: 1.2rem;
+    }
+
+    .cta-btn::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg,
+          transparent,
+          rgba(255, 255, 255, 0.2),
+          transparent);
+      transition: all 0.6s ease;
+    }
+
+    .cta-btn:hover {
+      transform: translateY(-3px) translateZ(25px);
+      box-shadow: 0 12px 30px rgba(10, 132, 255, 0.6);
+      background: linear-gradient(135deg, #1a8eff 0%, #004b96 100%);
+    }
+
+    .cta-btn:hover::before {
+      left: 100%;
+    }
+
+    /* Featured Service */
+    .featured-service {
+      background: rgba(0, 0, 0, 0.3);
+      border: 1px solid var(--glass-border);
+      border-radius: 16px;
+      overflow: hidden;
+      margin-bottom: 2rem;
+      position: relative;
+      transform: translateZ(15px);
+      transition: all 0.3s ease;
+    }
+
+    .featured-img-wrapper {
+      position: relative;
+      height: 140px;
+      overflow: hidden;
+    }
+
+    .featured-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+
+    .featured-service:hover .featured-img {
+      transform: scale(1.05);
+    }
+
+    .featured-badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: var(--accent);
+      color: var(--dark-bg);
+      padding: 4px 10px;
+      border-radius: 20px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      box-shadow: 0 2px 10px rgba(0, 255, 178, 0.3);
+      z-index: 10;
+    }
+
+    .featured-content {
+      padding: 1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .featured-text h3 {
+      font-size: 1rem;
+      font-weight: 600;
+      margin-bottom: 0.2rem;
+    }
+
+    .featured-text p {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .featured-action {
+      background: rgba(255, 255, 255, 0.1);
+      color: var(--text-main);
+      border: none;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .featured-service:hover .featured-action {
+      background: var(--primary);
+      transform: translateX(3px);
+      box-shadow: 0 0 15px rgba(10, 132, 255, 0.5);
+    }
+
+    /* Footer */
+    .footer {
+      text-align: center;
+      padding-top: 1rem;
+      border-top: 1px solid var(--glass-border);
+      transform: translateZ(10px);
+    }
+
+    .social-icons {
+      display: flex;
+      justify-content: center;
+      gap: 1.2rem;
+      margin-bottom: 1rem;
+    }
+
+    .social-icon {
+      color: var(--text-muted);
+      font-size: 1.2rem;
+      transition: all 0.3s ease, transform 0.3s ease;
+    }
+
+    .social-icon:hover {
+      color: var(--text-main);
+      transform: translateY(-3px);
+    }
+
+    .social-icon.instagram:hover {
+      color: #e1306c;
+    }
+
+    .copyright {
+      font-size: 0.75rem;
+      color: rgba(255, 255, 255, 0.3);
+    }
+
+    .dev-credit {
+      margin-top: 2rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      opacity: 1;
+    }
+
+    .dev-credit span {
+      font-size: 0.65rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      opacity: 0.8;
+    }
+
+    .dev-logo {
+      height: 48px;
+      width: auto;
+      object-fit: contain;
+    }
+
+    /* Mobile Optimization */
+    @media (max-width: 400px) {
+      .glass-card {
         padding: 2rem 1rem;
       }
 
-      /* Background Image with Overlay */
-      .bg-container {
-        position: fixed;
-        top: 0;
-        left: 0;
-        width: 100%;
-        height: 100%;
-        z-index: -1;
-        background-image: url("background.png");
-        background-size: cover;
-        background-position: center;
-      }
-
-      .bg-overlay {
-        position: absolute;
-        top: 0;
-        left: 0;
-        width: 100%;
-        height: 100%;
-        background: linear-gradient(
-          135deg,
-          rgba(15, 17, 21, 0.85) 0%,
-          rgba(10, 132, 255, 0.2) 100%
-        );
-        backdrop-filter: blur(8px);
-        -webkit-backdrop-filter: blur(8px);
-      }
-
-      /* Glassmorphism Container */
-      .glass-card {
-        background: var(--glass-bg);
-        border: 1px solid var(--glass-border);
-        border-radius: 24px;
-        padding: 2.5rem 1.5rem;
-        width: 100%;
-        max-width: 420px;
-        backdrop-filter: blur(16px);
-        -webkit-backdrop-filter: blur(16px);
-        box-shadow:
-          0 30px 60px rgba(0, 0, 0, 0.4),
-          inset 0 1px 0 var(--glass-highlight);
-        animation: fadeIn 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-        opacity: 0;
-        transform: translateY(20px);
-        position: relative;
-        overflow: hidden;
-        transform-style: preserve-3d;
-        perspective: 1000px;
-      }
-
-      /* Subtle neon glow behind the card */
-      .glass-card::before {
-        content: "";
-        position: absolute;
-        top: -50%;
-        left: -50%;
-        width: 200%;
-        height: 200%;
-        background: radial-gradient(
-          circle,
-          rgba(10, 132, 255, 0.1) 0%,
-          transparent 60%
-        );
-        z-index: -1;
-        pointer-events: none;
-      }
-
-      @keyframes fadeIn {
-        to {
-          opacity: 1;
-          transform: translateY(0);
-        }
-      }
-
-      /* Details & Accordion Styles */
-      details {
-        background: rgba(255, 255, 255, 0.02);
-        border: 1px solid var(--glass-border);
-        border-radius: 12px;
-        margin-bottom: 0.8rem;
-        padding: 0.8rem 1rem;
-        transition: all 0.3s ease;
-        text-align: left;
-      }
-      details[open] {
-        background: rgba(255, 255, 255, 0.05);
-        border-color: var(--primary);
-      }
-      summary {
-        font-weight: 600;
-        cursor: pointer;
-        outline: none;
-        list-style: none;
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        color: var(--primary);
-        font-size: 0.9rem;
-      }
-      summary::-webkit-details-marker {
-        display: none;
-      }
-      summary::after {
-        content: "\f078";
-        font-family: "Font Awesome 6 Free";
-        font-weight: 900;
-        font-size: 0.8rem;
-        transition: transform 0.3s ease;
-      }
-      details[open] summary::after {
-        transform: rotate(180deg);
-      }
-      .details-content {
-        margin-top: 0.8rem;
-        font-size: 0.85rem;
-        color: var(--text-muted);
-        line-height: 1.5;
-      }
-      .details-content ul {
-        list-style-type: none;
-        padding-left: 0;
-      }
-      .details-content li {
-        margin-bottom: 0.4rem;
-        display: flex;
-        align-items: center;
-        gap: 8px;
-      }
-      .details-content li i {
-        color: var(--accent);
-        font-size: 0.8rem;
-      }
-
-      /* Profile Section */
-      .profile {
-        text-align: center;
-        margin-bottom: 2rem;
-        transform: translateZ(30px);
-      }
-
-      .profile-img-container {
-        position: relative;
-        width: 120px;
-        height: 120px;
-        margin: 0 auto 1.2rem;
-        border-radius: 50%;
-        padding: 4px;
-        background: linear-gradient(135deg, var(--primary), var(--accent));
-        box-shadow: 0 0 25px rgba(10, 132, 255, 0.4);
-      }
-
-      .profile-img {
-        width: 100%;
-        height: 100%;
-        border-radius: 50%;
-        object-fit: cover;
-        border: 3px solid var(--dark-bg);
-      }
-
-      .profile-status {
-        position: absolute;
-        bottom: 5px;
-        right: 5px;
-        width: 18px;
-        height: 18px;
-        background-color: var(--accent);
-        border-radius: 50%;
-        border: 3px solid var(--dark-bg);
-        box-shadow: 0 0 10px var(--accent);
-      }
-
       .profile h1 {
-        font-size: 1.8rem;
-        font-weight: 700;
-        margin-bottom: 0.3rem;
-        letter-spacing: -0.5px;
-        line-height: 1.1;
-        color: #fff;
+        font-size: 1.6rem;
       }
 
-      .profile h1 span {
-        font-size: 1.1rem;
-        font-weight: 400;
-        text-transform: uppercase;
-        letter-spacing: 1px;
-      }
-
-      .profile h2 {
-        font-size: 0.95rem;
-        color: var(--accent);
-        font-weight: 600;
-        margin-bottom: 0.8rem;
-        text-transform: uppercase;
-        letter-spacing: 1px;
-      }
-
-      .profile p {
-        font-size: 0.95rem;
-        color: var(--text-muted);
-        line-height: 1.5;
-        font-weight: 400;
-      }
-
-      /* Action Buttons Grid */
       .action-grid {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 1rem;
-        margin-bottom: 1.5rem;
-        transform: translateZ(20px);
+        gap: 0.8rem;
       }
+    }
 
-      .action-btn {
-        background: rgba(255, 255, 255, 0.03);
-        border: 1px solid var(--glass-border);
-        border-radius: 16px;
-        padding: 1rem;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        text-decoration: none;
-        color: var(--text-main);
-        transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
-        position: relative;
-        overflow: hidden;
-      }
+    /* Ripple Animation (Technical Optimization) */
+    .click-ripple {
+      position: absolute;
+      border-radius: 50%;
+      transform: scale(0);
+      animation: ripple 0.6s linear;
+      background-color: rgba(255, 255, 255, 0.3);
+      pointer-events: none;
+    }
 
-      .action-btn::after {
-        content: "";
-        position: absolute;
-        top: 0;
-        left: 0;
-        width: 100%;
-        height: 100%;
-        background: linear-gradient(rgba(255, 255, 255, 0.1), transparent);
+    @keyframes ripple {
+      to {
+        transform: scale(4);
         opacity: 0;
-        transition: opacity 0.3s ease;
       }
+    }
+  </style>
+</head>
 
-      .action-btn:hover {
-        transform: translateY(-5px) scale(1.02);
-        background: rgba(255, 255, 255, 0.08);
-        border-color: rgba(255, 255, 255, 0.2);
-        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
-      }
+<body>
+  <!-- Background -->
+  <div class="bg-container"></div>
+  <div class="bg-overlay"></div>
 
-      .action-btn:hover::after {
-        opacity: 1;
-      }
-
-      .action-btn i {
-        font-size: 1.5rem;
-        margin-bottom: 0.5rem;
-      }
-
-      /* Specific Icon Colors */
-      .btn-whatsapp i { color: #25d366; }
-      .btn-location i { color: #ea4335; }
-      .btn-instagram i { color: #e1306c; }
-      .btn-contact i { color: var(--accent); }
-
-      .action-btn span {
-        font-size: 0.85rem;
-        font-weight: 500;
-      }
-
-      /* Main CTA Button */
-      .cta-btn {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        width: 100%;
-        padding: 1.2rem;
-        background: linear-gradient(135deg, var(--primary) 0%, #005bb5 100%);
-        color: #fff;
-        text-decoration: none;
-        border-radius: 16px;
-        font-weight: 700;
-        font-size: 1.05rem;
-        letter-spacing: 0.5px;
-        margin-bottom: 2rem;
-        transition: all 0.3s ease;
-        box-shadow: 0 8px 25px rgba(10, 132, 255, 0.4);
-        border: none;
-        position: relative;
-        overflow: hidden;
-        transform: translateZ(25px);
-      }
-
-      .cta-btn i {
-        margin-right: 10px;
-        font-size: 1.2rem;
-      }
-
-      .cta-btn::before {
-        content: "";
-        position: absolute;
-        top: 0;
-        left: -100%;
-        width: 100%;
-        height: 100%;
-        background: linear-gradient(
-          90deg,
-          transparent,
-          rgba(255, 255, 255, 0.2),
-          transparent
-        );
-        transition: all 0.6s ease;
-      }
-
-      .cta-btn:hover {
-        transform: translateY(-3px) translateZ(25px);
-        box-shadow: 0 12px 30px rgba(10, 132, 255, 0.6);
-        background: linear-gradient(135deg, #1a8eff 0%, #004b96 100%);
-      }
-
-      .cta-btn:hover::before {
-        left: 100%;
-      }
-
-      /* Featured Service */
-      .featured-service {
-        background: rgba(0, 0, 0, 0.3);
-        border: 1px solid var(--glass-border);
-        border-radius: 16px;
-        overflow: hidden;
-        margin-bottom: 2rem;
-        position: relative;
-        transform: translateZ(15px);
-        transition: all 0.3s ease;
-      }
-
-      .featured-img-wrapper {
-        position: relative;
-        height: 140px;
-        overflow: hidden;
-      }
-
-      .featured-img {
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-        transition: transform 0.5s ease;
-      }
-
-      .featured-service:hover .featured-img {
-        transform: scale(1.05);
-      }
-
-      .featured-badge {
-        position: absolute;
-        top: 10px;
-        left: 10px;
-        background: var(--accent);
-        color: var(--dark-bg);
-        padding: 4px 10px;
-        border-radius: 20px;
-        font-size: 0.7rem;
-        font-weight: 700;
-        text-transform: uppercase;
-        letter-spacing: 1px;
-        box-shadow: 0 2px 10px rgba(0, 255, 178, 0.3);
-        z-index: 10;
-      }
-
-      .featured-content {
-        padding: 1rem;
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-      }
-
-      .featured-text h3 {
-        font-size: 1rem;
-        font-weight: 600;
-        margin-bottom: 0.2rem;
-      }
-
-      .featured-text p {
-        font-size: 0.8rem;
-        color: var(--text-muted);
-      }
-
-      .featured-action {
-        background: rgba(255, 255, 255, 0.1);
-        color: var(--text-main);
-        border: none;
-        width: 36px;
-        height: 36px;
-        border-radius: 50%;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        cursor: pointer;
-        transition: all 0.3s ease;
-      }
-
-      .featured-service:hover .featured-action {
-        background: var(--primary);
-        transform: translateX(3px);
-        box-shadow: 0 0 15px rgba(10, 132, 255, 0.5);
-      }
-
-      /* Footer */
-      .footer {
-        text-align: center;
-        padding-top: 1rem;
-        border-top: 1px solid var(--glass-border);
-        transform: translateZ(10px);
-      }
-
-      .social-icons {
-        display: flex;
-        justify-content: center;
-        gap: 1.2rem;
-        margin-bottom: 1rem;
-      }
-
-      .social-icon {
-        color: var(--text-muted);
-        font-size: 1.2rem;
-        transition: all 0.3s ease, transform 0.3s ease;
-      }
-
-      .social-icon:hover {
-        color: var(--text-main);
-        transform: translateY(-3px);
-      }
-
-      .social-icon.instagram:hover { color: #e1306c; }
-
-      .copyright {
-        font-size: 0.75rem;
-        color: rgba(255, 255, 255, 0.3);
-      }
-
-      .dev-credit {
-        margin-top: 2rem;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        gap: 8px;
-        opacity: 1;
-      }
-
-      .dev-credit span {
-        font-size: 0.65rem;
-        font-weight: 500;
-        text-transform: uppercase;
-        letter-spacing: 1px;
-        opacity: 0.8;
-      }
-
-      .dev-logo {
-        height: 48px;
-        width: auto;
-        object-fit: contain;
-      }
-
-      /* Mobile Optimization */
-      @media (max-width: 400px) {
-        .glass-card { padding: 2rem 1rem; }
-        .profile h1 { font-size: 1.6rem; }
-        .action-grid { gap: 0.8rem; }
-      }
-
-      /* Ripple Animation (Technical Optimization) */
-      .click-ripple {
-        position: absolute;
-        border-radius: 50%;
-        transform: scale(0);
-        animation: ripple 0.6s linear;
-        background-color: rgba(255, 255, 255, 0.3);
-        pointer-events: none;
-      }
-
-      @keyframes ripple {
-        to { transform: scale(4); opacity: 0; }
-      }
-    </style>
-  </head>
-  <body>
-    <!-- Background -->
-    <div class="bg-container"></div>
-    <div class="bg-overlay"></div>
-
-    <!-- Main Card -->
-    <main class="glass-card" id="card3d">
-      <!-- Profile Section -->
-      <section class="profile">
-        <div class="profile-img-container">
-          <img src="profile.png" alt="Luaros Tattoo Logo" class="profile-img" fetchpriority="high" />
-          <div class="profile-status" title="Disponível para Orçamentos"></div>
-        </div>
-        <h1>
-          <strong>LUAROS TATTOO</strong><br>
-          <span style="text-transform: uppercase; font-size: 0.95rem; color: var(--primary); letter-spacing: 2px;">Tatuagem & Piercing</span>
-        </h1>
-        <h2 style="color: var(--accent); font-size: 0.85rem; letter-spacing: 1.5px; margin-top: 0.5rem;">Arte na Pele & Biossegurança</h2>
-        <p style="margin-top: 0.8rem;">
-          Procurando o melhor estúdio de tatuagem em Planaltina? Na Luaros Tattoo você conta com um tatuador qualificado e experiente para transformar suas ideias em arte.
-        </p>
-      </section>
-
-      <!-- Original Main CTA: Google Review -->
-      <a
-        href="https://g.page/r/CSyG8x0dPHjuEAE/review"
-        class="cta-btn"
-        target="_blank"
-        rel="noopener"
-        aria-label="Avaliar Luaros Tattoo no Google"
-      >
-        <i class="fab fa-google"></i> NOS AVALIE NO GOOGLE
-      </a>
-
-      <!-- Action Grid -->
-      <nav class="action-grid" aria-label="Ações de contato">
-        <a
-          href="https://wa.me/5561995638366?text=Olá,%20gostaria%20de%20fazer%20um%20orçamento%20de%20tatuagem!"
-          class="action-btn btn-whatsapp"
-          target="_blank"
-          rel="noopener"
-          aria-label="Contato via WhatsApp"
-        >
-          <i class="fab fa-whatsapp"></i>
-          <span>WhatsApp</span>
-        </a>
-        <a
-          href="javascript:void(0)"
-          onclick="downloadVCard()"
-          class="action-btn btn-contact"
-          aria-label="Salvar contato"
-        >
-          <i class="fas fa-user-plus"></i>
-          <span>Salvar Contato</span>
-        </a>
-        <a
-          href="https://www.instagram.com/luarostattoo/"
-          class="action-btn btn-instagram"
-          target="_blank"
-          rel="noopener"
-          aria-label="Instagram Luaros Tattoo"
-        >
-          <i class="fab fa-instagram"></i>
-          <span>Instagram</span>
-        </a>
-        <a
-          href="https://maps.app.goo.gl/YCzsJyXQ99gSanjT7"
-          class="action-btn btn-location"
-          target="_blank"
-          rel="noopener"
-          aria-label="Ver localização no Maps"
-        >
-          <i class="fas fa-map-marker-alt"></i>
-          <span>Localização</span>
-        </a>
-      </nav>
-
-      <!-- Expandable Sections -->
-      <div style="margin-bottom: 2rem;">
-        <details>
-          <summary>Nossas Especialidades</summary>
-          <div class="details-content">
-            <ul>
-              <li><i class="fas fa-feather-alt"></i> <strong>Traço Fino (Fineline)</strong>: Traços delicados e precisos.</li>
-              <li><i class="fas fa-ellipsis-h"></i> <strong>Pontilhismo</strong>: Sombreamentos com texturas detalhadas.</li>
-              <li><i class="fas fa-eye"></i> <strong>Realismo</strong>: Desenhos ultra-realistas de alta complexidade.</li>
-              <li><i class="fas fa-sync-alt"></i> <strong>Cobertura (Cover-up)</strong>: Renovação ou cobertura de tatuagens antigas.</li>
-            </ul>
-          </div>
-        </details>
-        
-        <details>
-          <summary>Body Piercing & Biossegurança</summary>
-          <div class="details-content">
-            <p style="margin-bottom: 0.6rem;">
-              <i class="fas fa-shield-alt" style="color: var(--accent); margin-right: 6px;"></i>
-              <strong>Biossegurança absoluta</strong>: Utilizamos apenas materiais 100% descartáveis e esterilizados para garantir seu total conforto e segurança.
-            </p>
-            <p>
-              <i class="fas fa-gem" style="color: var(--accent); margin-right: 6px;"></i>
-              <strong>Body Piercing</strong>: Aplicação técnica e profissional utilizando joias de altíssima qualidade.
-            </p>
-          </div>
-        </details>
+  <!-- Main Card -->
+  <main class="glass-card" id="card3d">
+    <!-- Profile Section -->
+    <section class="profile">
+      <div class="profile-img-container">
+        <img src="logoLuaros.webp" alt="Luaros Tattoo Logo" class="profile-img" fetchpriority="high" />
       </div>
+      <h1>
+        <strong>LUAROS TATTOO</strong><br>
+        <span
+          style="text-transform: uppercase; font-size: 0.95rem; color: var(--primary); letter-spacing: 2px;">Tatuagem &
+          Piercing</span>
+      </h1>
+      <h2 style="color: var(--accent); font-size: 0.85rem; letter-spacing: 1.5px; margin-top: 0.5rem;">Arte na Pele &
+        Biossegurança</h2>
+      <p style="margin-top: 0.8rem;">
+        Procurando o melhor estúdio de tatuagem em Planaltina? Na Luaros Tattoo você conta com um tatuador qualificado e
+        experiente para transformar suas ideias em arte.
+      </p>
+    </section>
 
-      <!-- Featured Service -->
-      <article
-        class="featured-service"
-        onclick="window.open('https://wa.me/5561995638366?text=Olá,%20gostaria%20de%20fazer%20um%20orçamento%20personalizado!', '_blank')"
-        style="cursor: pointer"
-      >
-        <div class="featured-img-wrapper">
-          <div class="featured-badge">Vale do Amanhecer</div>
-          <img src="service.png" alt="Sessão de Tatuagem na Luaros Tattoo" class="featured-img" loading="lazy" />
+    <!-- Original Main CTA: Google Review -->
+    <a href="https://g.page/r/CSyG8x0dPHjuEAE/review" class="cta-btn" target="_blank" rel="noopener"
+      aria-label="Avaliar Luaros Tattoo no Google">
+      <i class="fab fa-google"></i> NOS AVALIE NO GOOGLE
+    </a>
+
+    <!-- Action Grid -->
+    <nav class="action-grid" aria-label="Ações de contato">
+      <a href="https://wa.me/5561995638366?text=Olá,%20gostaria%20de%20fazer%20um%20orçamento%20de%20tatuagem!"
+        class="action-btn btn-whatsapp" target="_blank" rel="noopener" aria-label="Contato via WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+        <span>WhatsApp</span>
+      </a>
+      <a href="javascript:void(0)" onclick="downloadVCard()" class="action-btn btn-contact" aria-label="Salvar contato">
+        <i class="fas fa-user-plus"></i>
+        <span>Salvar Contato</span>
+      </a>
+      <a href="https://www.instagram.com/luarostattoo/" class="action-btn btn-instagram" target="_blank" rel="noopener"
+        aria-label="Instagram Luaros Tattoo">
+        <i class="fab fa-instagram"></i>
+        <span>Instagram</span>
+      </a>
+      <a href="https://maps.app.goo.gl/YCzsJyXQ99gSanjT7" class="action-btn btn-location" target="_blank" rel="noopener"
+        aria-label="Ver localização no Maps">
+        <i class="fas fa-map-marker-alt"></i>
+        <span>Localização</span>
+      </a>
+    </nav>
+
+    <!-- Expandable Sections -->
+    <div style="margin-bottom: 2rem;">
+      <details>
+        <summary>Nossas Especialidades</summary>
+        <div class="details-content">
+          <ul>
+            <li><i class="fas fa-feather-alt"></i> <strong>Traço Fino (Fineline)</strong>: Traços delicados e precisos.
+            </li>
+            <li><i class="fas fa-ellipsis-h"></i> <strong>Pontilhismo</strong>: Sombreamentos com texturas detalhadas.
+            </li>
+            <li><i class="fas fa-eye"></i> <strong>Realismo</strong>: Desenhos ultra-realistas de alta complexidade.
+            </li>
+            <li><i class="fas fa-sync-alt"></i> <strong>Cobertura (Cover-up)</strong>: Renovação ou cobertura de
+              tatuagens antigas.</li>
+          </ul>
         </div>
-        <div class="featured-content">
-          <div class="featured-text">
-            <h3>Orçamento Personalizado</h3>
-            <p>Clique para enviar sua ideia</p>
-          </div>
-          <button class="featured-action" aria-label="Ver detalhes">
-            <i class="fas fa-chevron-right"></i>
-          </button>
+      </details>
+
+      <details>
+        <summary>Body Piercing & Biossegurança</summary>
+        <div class="details-content">
+          <p style="margin-bottom: 0.6rem;">
+            <i class="fas fa-shield-alt" style="color: var(--accent); margin-right: 6px;"></i>
+            <strong>Biossegurança absoluta</strong>: Utilizamos apenas materiais 100% descartáveis e esterilizados para
+            garantir seu total conforto e segurança.
+          </p>
+          <p>
+            <i class="fas fa-gem" style="color: var(--accent); margin-right: 6px;"></i>
+            <strong>Body Piercing</strong>: Aplicação técnica e profissional utilizando joias de altíssima qualidade.
+          </p>
         </div>
-      </article>
+      </details>
+    </div>
 
-      <!-- Footer -->
-      <footer class="footer">
-        <p class="copyright">
-          &copy; <span id="year"></span> Luaros Tattoo. Todos os direitos reservados.
-        </p>
-        <div class="dev-credit">
-          <span>Desenvolvida pela</span>
-          <img src="logoMulty.webp" alt="Multy Logo" class="dev-logo" loading="lazy">
+    <!-- Featured Service -->
+    <article class="featured-service"
+      onclick="window.open('https://wa.me/5561995638366?text=Olá,%20gostaria%20de%20fazer%20um%20orçamento%20personalizado!', '_blank')"
+      style="cursor: pointer">
+      <div class="featured-img-wrapper">
+        <div class="featured-badge">Vale do Amanhecer</div>
+        <img src="service.png" alt="Sessão de Tatuagem na Luaros Tattoo" class="featured-img" loading="lazy" />
+      </div>
+      <div class="featured-content">
+        <div class="featured-text">
+          <h3>Orçamento Personalizado</h3>
+          <p>Clique para enviar sua ideia</p>
         </div>
-      </footer>
-    </main>
+        <button class="featured-action" aria-label="Ver detalhes">
+          <i class="fas fa-chevron-right"></i>
+        </button>
+      </div>
+    </article>
 
-    <!-- JavaScript -->
-    <script>
-      // Optimized Year Update
-      document.getElementById("year").textContent = new Date().getFullYear();
+    <!-- Footer -->
+    <footer class="footer">
+      <p class="copyright">
+        &copy; <span id="year"></span> Luaros Tattoo. Todos os direitos reservados.
+      </p>
+      <div class="dev-credit">
+        <span>Desenvolvida pela</span>
+        <img src="logoMulty.webp" alt="Multy Logo" class="dev-logo" loading="lazy">
+      </div>
+    </footer>
+  </main>
 
-      // Optimized vCard Download
-      function downloadVCard() {
-        const vcardData = `BEGIN:VCARD
+  <!-- JavaScript -->
+  <script>
+    // Optimized Year Update
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // Optimized vCard Download
+    function downloadVCard() {
+      const vcardData = `BEGIN:VCARD
 VERSION:3.0
 FN:Luaros Tattoo
 ORG:Luaros Tattoo
 TEL;TYPE=CELL,VOICE;VALUE=uri:tel:+5561995638366
 URL:https://www.instagram.com/luarostattoo/
 END:VCARD`;
-        const blob = new Blob([vcardData], { type: "text/vcard;charset=utf-8" });
-        const url = window.URL.createObjectURL(blob);
-        const a = document.createElement("a");
-        a.style.display = "none";
-        a.href = url;
-        a.download = "Luaros_Tattoo.vcf";
-        document.body.appendChild(a);
-        a.click();
-        setTimeout(() => {
-          document.body.removeChild(a);
-          window.URL.revokeObjectURL(url);
-        }, 100);
-      }
+      const blob = new Blob([vcardData], { type: "text/vcard;charset=utf-8" });
+      const url = window.URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.style.display = "none";
+      a.href = url;
+      a.download = "Luaros_Tattoo.vcf";
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(() => {
+        document.body.removeChild(a);
+        window.URL.revokeObjectURL(url);
+      }, 100);
+    }
 
-      // Ripple Effect
-      function createRipple(event) {
-        const button = event.currentTarget;
-        const circle = document.createElement("span");
-        const diameter = Math.max(button.clientWidth, button.clientHeight);
-        const radius = diameter / 2;
-        const rect = button.getBoundingClientRect();
+    // Ripple Effect
+    function createRipple(event) {
+      const button = event.currentTarget;
+      const circle = document.createElement("span");
+      const diameter = Math.max(button.clientWidth, button.clientHeight);
+      const radius = diameter / 2;
+      const rect = button.getBoundingClientRect();
 
-        circle.style.width = circle.style.height = `${diameter}px`;
-        circle.style.left = `${event.clientX - rect.left - radius}px`;
-        circle.style.top = `${event.clientY - rect.top - radius}px`;
-        circle.classList.add("click-ripple");
+      circle.style.width = circle.style.height = `${diameter}px`;
+      circle.style.left = `${event.clientX - rect.left - radius}px`;
+      circle.style.top = `${event.clientY - rect.top - radius}px`;
+      circle.classList.add("click-ripple");
 
-        const existingRipple = button.querySelector(".click-ripple");
-        if (existingRipple) existingRipple.remove();
-        button.appendChild(circle);
-      }
+      const existingRipple = button.querySelector(".click-ripple");
+      if (existingRipple) existingRipple.remove();
+      button.appendChild(circle);
+    }
 
-      document.querySelectorAll(".action-btn, .cta-btn, .featured-service").forEach(button => {
-        button.addEventListener("mousedown", createRipple);
+    document.querySelectorAll(".action-btn, .cta-btn, .featured-service").forEach(button => {
+      button.addEventListener("mousedown", createRipple);
+    });
+
+    // Performance Optimized 3D Tilt
+    const card = document.getElementById("card3d");
+    let tiltRequest = null;
+
+    if (window.matchMedia("(hover: hover)").matches) {
+      document.addEventListener("mousemove", (e) => {
+        if (tiltRequest) cancelAnimationFrame(tiltRequest);
+
+        tiltRequest = requestAnimationFrame(() => {
+          const xAxis = (window.innerWidth / 2 - e.pageX) / 40;
+          const yAxis = (window.innerHeight / 2 - e.pageY) / 40;
+          card.style.transform = `perspective(1000px) rotateY(${-xAxis}deg) rotateX(${yAxis}deg)`;
+        });
       });
 
-      // Performance Optimized 3D Tilt
-      const card = document.getElementById("card3d");
-      let tiltRequest = null;
+      document.addEventListener("mouseleave", () => {
+        if (tiltRequest) cancelAnimationFrame(tiltRequest);
+        card.style.transition = "transform 0.5s ease";
+        card.style.transform = `perspective(1000px) rotateY(0deg) rotateX(0deg)`;
+        setTimeout(() => card.style.transition = "", 500);
+      });
 
-      if (window.matchMedia("(hover: hover)").matches) {
-        document.addEventListener("mousemove", (e) => {
-          if (tiltRequest) cancelAnimationFrame(tiltRequest);
-          
-          tiltRequest = requestAnimationFrame(() => {
-            const xAxis = (window.innerWidth / 2 - e.pageX) / 40;
-            const yAxis = (window.innerHeight / 2 - e.pageY) / 40;
-            card.style.transform = `perspective(1000px) rotateY(${-xAxis}deg) rotateX(${yAxis}deg)`;
-          });
-        });
+      document.addEventListener("mouseenter", () => {
+        card.style.transition = "transform 0.2s ease";
+        setTimeout(() => card.style.transition = "", 200);
+      });
+    }
+  </script>
+</body>
 
-        document.addEventListener("mouseleave", () => {
-          if (tiltRequest) cancelAnimationFrame(tiltRequest);
-          card.style.transition = "transform 0.5s ease";
-          card.style.transform = `perspective(1000px) rotateY(0deg) rotateX(0deg)`;
-          setTimeout(() => card.style.transition = "", 500);
-        });
-
-        document.addEventListener("mouseenter", () => {
-          card.style.transition = "transform 0.2s ease";
-          setTimeout(() => card.style.transition = "", 200);
-        });
-      }
-    </script>
-  </body>
 </html>
